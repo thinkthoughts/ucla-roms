@@ -81,16 +81,29 @@ c--#define VERBOSE
 #ifdef VERT_COORD_TYPE_SM09
                                                ! Note that mathematical
       function CSF(sc, theta_s,theta_b)        ! limits of csrf,CSF for
+      use, intrinsic :: iso_c_binding, only: c_double
       implicit none                            ! theta_s, theta_b --> 0
       real(kind=8) CSF,sc,theta_s,theta_b,csrf ! match that under else
                                                ! logical branches.
+      interface
+        function expm1(x) bind(C, name='expm1')
+          import :: c_double
+          real(c_double), value :: x
+          real(c_double) :: expm1
+        end function expm1
+      end interface
+!
+! Avoid cancellation for small positive stretching parameters.
+! cosh(x)-1 = 2*sinh(x/2)**2.
+!
       if (theta_s > 0.D0) then
-        csrf=(1.D0-cosh(theta_s*sc))/(cosh(theta_s)-1.D0)
+        csrf=-(sinh(0.5D0*theta_s*sc)/
+     &         sinh(0.5D0*theta_s))**2
       else
         csrf=-sc**2
       endif
       if (theta_b > 0.D0) then
-        CSF=(exp(theta_b*csrf)-1.D0)/(1.D0-exp(-theta_b))
+        CSF=expm1(theta_b*csrf)/(-expm1(-theta_b))
       else
         CSF=csrf                               ! Reference: This form of
       endif                                    ! CSF exactly corresponds
