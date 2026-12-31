@@ -1,0 +1,1546 @@
+{
+ "schema_version": "1.0",
+ "study": "RLT-UCLA-004A",
+ "registered": "2026-12-31",
+ "status": "awaiting_approval",
+ "upstream": "https://github.com/CESR-lab/ucla-roms",
+ "fork": "https://github.com/thinkthoughts/ucla-roms",
+ "configurations": {
+  "C0": {
+   "description": "Unmodified upstream baseline",
+   "commit": "053513016e14d7dbae03ec73477c4e728fa778f7",
+   "tree": "017c263e852883fb23c0badbeab268e2027977cc"
+  },
+  "C1": {
+   "description": "PR #112",
+   "commit": "dbee06dc1f69abd7e0b0a999bc316fb3e6bf3f2b",
+   "tree": "9fc180efb2553d94bc78d09b7750de3efdf150fe"
+  },
+  "C2": {
+   "description": "PR #113",
+   "commit": "7734553384abb90d4cb1568aa036c278e372aafb",
+   "tree": "6c629a9f8724f01af1e455f048275ea93ee5b752"
+  },
+  "C3": {
+   "description": "PR #112 + PR #113",
+   "commit": null,
+   "parents": [
+    "dbee06dc1f69abd7e0b0a999bc316fb3e6bf3f2b",
+    "7734553384abb90d4cb1568aa036c278e372aafb"
+   ],
+   "tree": "f0da263ed5999c75833e162698825fb177fc3c62"
+  }
+ },
+ "environments": {
+  "gnu": {
+   "workflow": ".github/workflows/automated_testing_workflow_containerized_gfortran.yml",
+   "image": "ghcr.io/dafyddstephenson/roms_gfortran_build_env:1.0",
+   "digest": "sha256:461bc586f351f1b6f8121f910f0e35571f22fcdbfd2d6104b3c66d52684a6eea",
+   "benchmark_suffix": "github_gnu"
+  },
+  "intel": {
+   "workflow": ".github/workflows/automated_testing_workflow_containerized_ifx.yml",
+   "image": "ghcr.io/cworthy-ocean/marbl_ifx_openmpi:0.0",
+   "digest": null,
+   "digest_note": "record at first run",
+   "benchmark_suffix": "github_ifx"
+  }
+ },
+ "input_data": {
+  "repository": "https://github.com/CESR-lab/input_data",
+  "commit": "b07cf2b2fcf437e6dbc4b9da361c96e34c7e85ae",
+  "note": "CI fetches branch main; stop if it has moved from this commit"
+ },
+ "acceptance": {
+  "comparator": "Examples/code_check/test_roms.py",
+  "diagnostic_sum_difference": 0.0,
+  "requires_log_text": "wrote history",
+  "modifiable": false
+ },
+ "attribution_bound": {
+  "relative_difference": 1e-10,
+  "use": "diagnosis only; never converts a failure to a pass"
+ },
+ "classes": [
+  "NOT_EXECUTED",
+  "ENVIRONMENT",
+  "INHERITED",
+  "INHERITED_UNMASKED",
+  "INTRODUCED",
+  "EXPECTED_PROPAGATION",
+  "UNRESOLVED"
+ ],
+ "record_per_cell": [
+  "commit",
+  "tree",
+  "image_digest",
+  "input_file_sha256",
+  "cpu_model",
+  "compiler_version",
+  "compile_exit",
+  "run_exit",
+  "job_exit",
+  "stage",
+  "first_error",
+  "diagnostics_table",
+  "log_sha256"
+ ],
+ "cases": [
+  {
+   "id": "Rivers_real",
+   "example": "Rivers_real",
+   "bgc_mode": null,
+   "mpi_ranks": 6,
+   "uses_partitioned_input": true,
+   "script": "Examples/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "Pipes_real",
+   "example": "Pipes_real",
+   "bgc_mode": null,
+   "mpi_ranks": 6,
+   "uses_partitioned_input": true,
+   "script": "Examples/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "Flux_frc",
+   "example": "Flux_frc",
+   "bgc_mode": null,
+   "mpi_ranks": 6,
+   "uses_partitioned_input": true,
+   "script": "Examples/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "Rivers_ana",
+   "example": "Rivers_ana",
+   "bgc_mode": null,
+   "mpi_ranks": 6,
+   "uses_partitioned_input": false,
+   "script": "Examples/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "Pipes_ana",
+   "example": "Pipes_ana",
+   "bgc_mode": null,
+   "mpi_ranks": 6,
+   "uses_partitioned_input": false,
+   "script": "Examples/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "Filament",
+   "example": "Filament",
+   "bgc_mode": null,
+   "mpi_ranks": 6,
+   "uses_partitioned_input": false,
+   "script": "Examples/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "bgc_real_BEC",
+   "example": "bgc_real",
+   "bgc_mode": "BEC",
+   "mpi_ranks": 6,
+   "uses_partitioned_input": true,
+   "script": "Examples/bgc_real/code_check/do_test_roms.sh"
+  },
+  {
+   "id": "bgc_real_MARBL",
+   "example": "bgc_real",
+   "bgc_mode": "MARBL",
+   "mpi_ranks": 6,
+   "uses_partitioned_input": true,
+   "script": "Examples/bgc_real/code_check/do_test_roms.sh"
+  }
+ ],
+ "cells": [
+  {
+   "id": "C0-gnu-Rivers_real",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-Pipes_real",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-Flux_frc",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-Rivers_ana",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-Pipes_ana",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-Filament",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "Filament",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-bgc_real_BEC",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-gnu-bgc_real_MARBL",
+   "configuration": "C0",
+   "compiler": "gnu",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46587882177,
+    "relation": "baseline_plus_unrelated_change",
+    "commit": "afc9c1055309e93937db78a374d443f3d4d7be5a",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-Rivers_real",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "fail_exit_1_stage_unknown"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-Pipes_real",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "fail_exit_1_stage_unknown"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-Flux_frc",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "fail_exit_1_stage_unknown"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-Rivers_ana",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-Pipes_ana",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-Filament",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "Filament",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-bgc_real_BEC",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "fail_exit_1_stage_unknown"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C0-intel-bgc_real_MARBL",
+   "configuration": "C0",
+   "compiler": "intel",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 26981712050,
+    "relation": "identical_src_ci_examples_trees",
+    "commit": "428a196a",
+    "observed": "fail_exit_1_stage_unknown"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-Rivers_real",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-Pipes_real",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-Flux_frc",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-Rivers_ana",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-Pipes_ana",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-Filament",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "Filament",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-bgc_real_BEC",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-gnu-bgc_real_MARBL",
+   "configuration": "C1",
+   "compiler": "gnu",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46590892605,
+    "relation": "exact_commit",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-Rivers_real",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-Pipes_real",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-Flux_frc",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-Rivers_ana",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-Pipes_ana",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-Filament",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "Filament",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-bgc_real_BEC",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C1-intel-bgc_real_MARBL",
+   "configuration": "C1",
+   "compiler": "intel",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-Rivers_real",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 2,
+    "class": "EXPECTED_PROPAGATION"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-Pipes_real",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 2,
+    "class": "EXPECTED_PROPAGATION"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-Flux_frc",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 2,
+    "class": "EXPECTED_PROPAGATION"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-Rivers_ana",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 2,
+    "class": "EXPECTED_PROPAGATION"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-Pipes_ana",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 2,
+    "class": "EXPECTED_PROPAGATION"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-Filament",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "Filament",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 2,
+    "class": "EXPECTED_PROPAGATION"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-bgc_real_BEC",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-gnu-bgc_real_MARBL",
+   "configuration": "C2",
+   "compiler": "gnu",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "compile",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": {
+    "run_id": 46814333824,
+    "relation": "exact_commit",
+    "observed": "fail_compile"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-Rivers_real",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-Pipes_real",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-Flux_frc",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-Rivers_ana",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-Pipes_ana",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-Filament",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "Filament",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-bgc_real_BEC",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C2-intel-bgc_real_MARBL",
+   "configuration": "C2",
+   "compiler": "intel",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-Rivers_real",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-Pipes_real",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-Flux_frc",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-Rivers_ana",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-Pipes_ana",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-Filament",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "Filament",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "pass"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-bgc_real_BEC",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-gnu-bgc_real_MARBL",
+   "configuration": "C3",
+   "compiler": "gnu",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED_UNMASKED"
+   },
+   "prior_evidence": {
+    "run_id": 46595978017,
+    "relation": "lacks_final_pr113_commit",
+    "commit": "34716e03b368e739ba20b8a30dcd412c8a39b554",
+    "observed": "fail_benchmark"
+   },
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-Rivers_real",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "Rivers_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-Pipes_real",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "Pipes_real",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-Flux_frc",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "Flux_frc",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-Rivers_ana",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "Rivers_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-Pipes_ana",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "Pipes_ana",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-Filament",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "Filament",
+   "predicted": {
+    "result": "pass",
+    "stage": "complete",
+    "exit_code": 0,
+    "class": null
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-bgc_real_BEC",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "bgc_real_BEC",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  },
+  {
+   "id": "C3-intel-bgc_real_MARBL",
+   "configuration": "C3",
+   "compiler": "intel",
+   "case": "bgc_real_MARBL",
+   "predicted": {
+    "result": "fail",
+    "stage": "benchmark_compare",
+    "exit_code": 1,
+    "class": "INHERITED"
+   },
+   "prior_evidence": null,
+   "status": "not_run",
+   "observed": null,
+   "classification": null
+  }
+ ],
+ "diagnostics": [
+  {
+   "id": "D1",
+   "base": "4427f7a31d3f7ea8ea76b5711eab802cb22754ac",
+   "patch": null,
+   "compiler": "intel",
+   "cases": [
+    "Rivers_real",
+    "Pipes_real",
+    "Flux_frc",
+    "bgc_real_BEC",
+    "bgc_real_MARBL"
+   ],
+   "hypothesis": "H3",
+   "status": "not_run"
+  },
+  {
+   "id": "D2",
+   "base": "C1",
+   "patch": "restore src/lmd_kpp.F from 4427f7a3",
+   "compiler": "gnu",
+   "cases": [
+    "Rivers_real",
+    "Pipes_real",
+    "Flux_frc",
+    "bgc_real_BEC",
+    "bgc_real_MARBL"
+   ],
+   "hypothesis": "H3",
+   "status": "not_run"
+  },
+  {
+   "id": "D3",
+   "base": "C1",
+   "patch": "restore each changed lmd_kpp.F line separately",
+   "compiler": "gnu",
+   "cases": [
+    "Rivers_real",
+    "Pipes_real",
+    "Flux_frc",
+    "bgc_real_BEC",
+    "bgc_real_MARBL",
+    "Rivers_ana",
+    "Pipes_ana"
+   ],
+   "hypothesis": "H3",
+   "status": "not_run"
+  },
+  {
+   "id": "D4",
+   "base": "C1",
+   "patch": null,
+   "compiler": "gnu",
+   "cases": [
+    "Rivers_real",
+    "Pipes_real",
+    "Flux_frc",
+    "bgc_real_BEC",
+    "bgc_real_MARBL"
+   ],
+   "hypothesis": "H4",
+   "status": "not_run"
+  },
+  {
+   "id": "D5",
+   "base": "C1",
+   "patch": "partit writes scalars without deflate or shuffle",
+   "compiler": "gnu",
+   "cases": [
+    "Rivers_real",
+    "Pipes_real",
+    "Flux_frc",
+    "bgc_real_BEC",
+    "bgc_real_MARBL"
+   ],
+   "hypothesis": "H4",
+   "status": "not_run"
+  }
+ ],
+ "controls": [
+  {
+   "id": "N1",
+   "configurations": [
+    "C0",
+    "C2"
+   ],
+   "cases": [
+    "Filament"
+   ],
+   "injection": "Fortran syntax error",
+   "expected": {
+    "C0": "fail",
+    "C2": "fail_at_compile"
+   },
+   "status": "not_run"
+  },
+  {
+   "id": "N2",
+   "configurations": [
+    "C0",
+    "C2"
+   ],
+   "cases": [
+    "Filament"
+   ],
+   "injection": "nonzero model exit after complete output",
+   "expected": {
+    "C0": "false_pass",
+    "C2": "fail_at_run"
+   },
+   "status": "not_run"
+  },
+  {
+   "id": "N3",
+   "configurations": [
+    "C2"
+   ],
+   "cases": [
+    "bgc_real_BEC"
+   ],
+   "injection": "Fortran syntax error",
+   "expected": {
+    "C2": "fail_late"
+   },
+   "status": "not_run"
+  },
+  {
+   "id": "N4",
+   "configurations": [
+    "C2"
+   ],
+   "cases": [
+    "bgc_real_BEC"
+   ],
+   "injection": "nonzero model exit after complete output",
+   "expected": {
+    "C2": "false_pass"
+   },
+   "status": "not_run"
+  },
+  {
+   "id": "N5",
+   "configurations": [
+    "C1"
+   ],
+   "cases": [
+    "Filament"
+   ],
+   "injection": "one digit changed in a scratch benchmark copy",
+   "expected": {
+    "C1": "fail_benchmark"
+   },
+   "status": "not_run"
+  }
+ ],
+ "upstream_runs": [
+  {
+   "number": 259,
+   "run_id": 46593347735,
+   "pull_request": 112,
+   "commit": "dbee06dc1f69abd7e0b0a999bc316fb3e6bf3f2b",
+   "jobs_executed": 0,
+   "classification": "NOT_EXECUTED"
+  },
+  {
+   "number": 260,
+   "run_id": 46596664689,
+   "pull_request": 113,
+   "commit": "381352953a1c71492544304008bbafb53d07fa08",
+   "jobs_executed": 0,
+   "classification": "NOT_EXECUTED"
+  },
+  {
+   "number": 261,
+   "run_id": 46814340206,
+   "pull_request": 113,
+   "commit": "7734553384abb90d4cb1568aa036c278e372aafb",
+   "jobs_executed": 0,
+   "classification": null,
+   "note": "awaiting maintainer approval on 2026-12-31"
+  }
+ ]
+}
