@@ -1,0 +1,75 @@
+name: RLT-UCLA-004A lane I (research only)
+on:
+  push:
+    branches: ['rlt-ucla/004a-instrumented']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(jq -c . rlt004a/matrix.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: ${{ matrix.j.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        j: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.j.id }}
+    env:
+      ID: ${{ matrix.j.id }}
+      COMPILER: ${{ matrix.j.compiler }}
+      EXAMPLE: ${{ matrix.j.example }}
+      BGC: ${{ matrix.j.bgc }}
+      PATCHES: ${{ matrix.j.patches }}
+      SHIM: ${{ matrix.j.shim }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.j.ref }}
+          path: roms
+      - name: Environment
+        shell: bash
+        run: |
+          W=$(pwd)
+          echo "ROMS_ROOT=$W/roms" >> $GITHUB_ENV
+          echo "H=$W/harness/rlt004a" >> $GITHUB_ENV
+          echo "OUT=$W/out" >> $GITHUB_ENV
+          echo "PATH=./:$PATH:$W/roms/Tools-Roms" >> $GITHUB_ENV
+          if [ "$COMPILER" = gnu ]; then echo "RUN=micromamba run -n roms-ci" >> $GITHUB_ENV; else echo "RUN=" >> $GITHUB_ENV; fi
+      - name: Source
+        shell: bash
+        run: bash $H/job.sh source
+      - name: Tools
+        shell: bash
+        run: $RUN bash $H/job.sh setup
+      - name: Input data (no cache)
+        shell: bash
+        run: bash $H/job.sh input
+      - name: Input content
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        continue-on-error: true
+        shell: bash
+        run: $RUN bash $H/job.sh content 2>&1 | tee $OUT/content.txt
+      - name: Test
+        timeout-minutes: 20
+        shell: bash
+        run: $RUN bash $H/job.sh test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.j.id }}
+          path: out
+          retention-days: 90

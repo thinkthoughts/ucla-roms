@@ -1,0 +1,12 @@
+diff --git a/src/main.F b/src/main.F
+index 227c6566..c63adeca 100644
+--- a/src/main.F
++++ b/src/main.F
+@@ -14,6 +14,7 @@
+ 
+ 
+       implicit none 
++      this line is an injected syntax error
+       integer :: ierr
+       real*8 tstart, tend
+ 
