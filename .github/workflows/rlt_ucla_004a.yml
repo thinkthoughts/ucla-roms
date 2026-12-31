@@ -16,6 +16,7 @@ jobs:
   run:
     needs: plan
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     container:
       image: ${{ matrix.j.image }}
     strategy:
@@ -57,9 +58,13 @@ jobs:
         shell: bash
         run: bash $H/job.sh input
       - name: Input content
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        continue-on-error: true
         shell: bash
         run: $RUN bash $H/job.sh content 2>&1 | tee $OUT/content.txt
       - name: Test
+        timeout-minutes: 20
         shell: bash
         run: $RUN bash $H/job.sh test
       - uses: actions/upload-artifact@v4

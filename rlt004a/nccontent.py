@@ -1,15 +1,11 @@
 """Content hash of every variable in source and partitioned NetCDF files, and a check of every scalar."""
 import ctypes as C, glob, hashlib, json, os, re, subprocess, sys
 def lib():
-    c = []
-    if os.environ.get("CONDA_PREFIX"): c += glob.glob(os.environ["CONDA_PREFIX"] + "/lib/libnetcdf.so*")
-    try: c += glob.glob(subprocess.check_output(["nc-config", "--libdir"], text=True).strip() + "/libnetcdf.so*")
-    except Exception: pass
-    c += glob.glob("/usr/lib/*/libnetcdf.so*") + glob.glob("/opt/**/libnetcdf.so*", recursive=True) + ["libnetcdf.so"]
-    for x in c:
-        try: return C.CDLL(x)
-        except OSError: pass
-    raise SystemExit("libnetcdf unavailable")
+    # The library partit itself links to; no directory search.
+    out = subprocess.check_output(["ldd", sys.argv[3]], text=True)
+    m = re.search(r"libnetcdf\.so\S*\s+=>\s+(\S+)", out)
+    if not m: raise SystemExit("libnetcdf unavailable\n" + out)
+    print("using", m.group(1)); return C.CDLL(m.group(1))
 L = lib(); L.nc_strerror.restype = C.c_char_p; L.nc_inq_libvers.restype = C.c_char_p
 SIZE = {1: 1, 2: 1, 3: 2, 4: 4, 5: 4, 6: 8, 7: 1, 8: 2, 9: 4, 10: 8, 11: 8}
 def ok(r):

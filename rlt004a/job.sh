@@ -24,7 +24,7 @@ input)
   sha256sum *.nc > "$OUT/input-files.sha256"
   grep -c 'Cannot create variable' "$OUT/input.log" | sed 's/^/partit_errors=/' >> "$OUT/input.txt"; cat "$OUT/input.txt" ;;
 content)
-  python3 "$H/nccontent.py" "$ROMS_ROOT/Examples/input_data" "$OUT/input-content.json" ;;
+  python3 "$H/nccontent.py" "$ROMS_ROOT/Examples/input_data" "$OUT/input-content.json" "$ROMS_ROOT/Tools-Roms/partit" ;;
 test)
   for s in Examples/code_check Examples/bgc_real/code_check; do
     f="$ROMS_ROOT/$s/do_test_roms.sh"; sed -i -e "s/make /make COMPILER=$COMPILER /g" "$f"
