@@ -1,0 +1,13 @@
+diff --git a/src/lmd_kpp.F b/src/lmd_kpp.F
+index 107d6ebe..53eb0ed3 100644
+--- a/src/lmd_kpp.F
++++ b/src/lmd_kpp.F
+@@ -417,7 +417,7 @@ c--         Vtsq=Vtc*ws*sqrt(max(0., 0.5*(bvf(i,j,k)+bvf(i,j,k-1)) ))
+ 
+ #  ifdef LMD_NONLOCAL
+               if (Bfsfc < 0.) then
+-                ghat(i,j,k)=-Cg * ssgm*(1.-ssgm)**2
++                ghat(i,j,k)=Cg * ssgm*(1.-ssgm)**2
+               else
+                 ghat(i,j,k)=0.
+               endif

@@ -1,0 +1,22 @@
+diff --git a/Tools-Roms/partit.F b/Tools-Roms/partit.F
+index 9f2789cb..c4497453 100644
+--- a/Tools-Roms/partit.F
++++ b/Tools-Roms/partit.F
+@@ -592,12 +592,17 @@ c**         write(*,*) 'new_dimids:',    (start(j),j=1,vdims(i))
+      &              .not.northern_edge(node)) vid(i,node)=-1000
+               endif
+               if (vid(i,node) == 0) then
++               if (vdims(i) == 0) then
++                ierr=nf90_def_var (ncid(node), vname(i)(1:lvar),
++     &                             vtype(i), vid(i,node))
++               else
+ !                ierr=nf_def_var(ncid(node), vname(i)(1:lvar), vtype(i),  ! old version, no compression
+ !     &                                   vdims(i), start, vid(i,node))
+                 ierr=nf90_def_var (ncid(node), vname(i)(1:lvar),vtype(i),
+      &                             start(1:vdims(i)), vid(i,node),           ! start is used for dimids
+ !     &                             chunksizes=set_req_chunk_sizes(1:vdims(i)),
+      &                             deflate_level=deflate_level, shuffle=shuffle)
++               endif
+                 if (ierr /= nf_noerr) then
+                   write(*,'(/1x,4A,I4/12x,A/)') '### ERROR: Cannot ',
+      &                    'create variable ''',   vname(i)(1:lvar),

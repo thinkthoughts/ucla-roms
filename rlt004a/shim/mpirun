@@ -1,0 +1,5 @@
+#!/bin/bash
+# Control N2/N4: run the real model to completion, then report failure.
+"$REAL_MPIRUN" "$@"; rc=$?
+echo "real_exit=$rc reported_exit=3" >> "$SHIM_LOG"
+exit 3
