@@ -15,4 +15,4 @@ for g,p,s in(("N1","syntax_error",""),("N2","","1")):
 for g,p,s in(("N3","syntax_error",""),("N4","","1")):
     for c,k in(("C2","intel"),("C3","gnu")): add(g,c,k,"bgc_real_BEC",p,s)
 add("N4b","C3","gnu","bgc_real_BEC","kpp_restore","1"); add("N5","C1","gnu","Filament","benchmark_digit")
-assert len({j["id"] for j in J})==len(J)<=256; json.dump(J,open("matrix.json","w"),indent=1); print(len(J))
+assert len({j["id"] for j in J})==len(J)<=256; json.dump(J,open("matrix-run1.json","w"),indent=1); print(len(J))
