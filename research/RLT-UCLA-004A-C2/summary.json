@@ -1,0 +1,382 @@
+{
+ "study": "RLT-UCLA-004A",
+ "candidate": 2,
+ "classifications": {
+  "C0-gnu-Rivers_real": "INHERITED",
+  "C0-gnu-Pipes_real": "INHERITED",
+  "C0-gnu-Flux_frc": "INHERITED",
+  "C0-gnu-Rivers_ana": "INHERITED",
+  "C0-gnu-Pipes_ana": "INHERITED",
+  "C0-gnu-Filament": "INHERITED",
+  "C0-gnu-bgc_real_BEC": "INHERITED",
+  "C0-gnu-bgc_real_MARBL": "INHERITED",
+  "C0-intel-Rivers_real": "INHERITED",
+  "C0-intel-Pipes_real": "INHERITED",
+  "C0-intel-Flux_frc": "INHERITED",
+  "C0-intel-Rivers_ana": null,
+  "C0-intel-Pipes_ana": null,
+  "C0-intel-Filament": null,
+  "C0-intel-bgc_real_BEC": "INHERITED",
+  "C0-intel-bgc_real_MARBL": "INHERITED",
+  "C1-gnu-Rivers_real": "INHERITED_UNMASKED",
+  "C1-gnu-Pipes_real": "INHERITED_UNMASKED",
+  "C1-gnu-Flux_frc": "INHERITED_UNMASKED",
+  "C1-gnu-Rivers_ana": null,
+  "C1-gnu-Pipes_ana": null,
+  "C1-gnu-Filament": null,
+  "C1-gnu-bgc_real_BEC": "INHERITED_UNMASKED",
+  "C1-gnu-bgc_real_MARBL": "INHERITED_UNMASKED",
+  "C1-intel-Rivers_real": "INHERITED",
+  "C1-intel-Pipes_real": "INHERITED",
+  "C1-intel-Flux_frc": "INHERITED",
+  "C1-intel-Rivers_ana": null,
+  "C1-intel-Pipes_ana": null,
+  "C1-intel-Filament": null,
+  "C1-intel-bgc_real_BEC": "INHERITED",
+  "C1-intel-bgc_real_MARBL": "INHERITED",
+  "C2-gnu-Rivers_real": "EXPECTED_PROPAGATION",
+  "C2-gnu-Pipes_real": "EXPECTED_PROPAGATION",
+  "C2-gnu-Flux_frc": "EXPECTED_PROPAGATION",
+  "C2-gnu-Rivers_ana": "EXPECTED_PROPAGATION",
+  "C2-gnu-Pipes_ana": "EXPECTED_PROPAGATION",
+  "C2-gnu-Filament": "EXPECTED_PROPAGATION",
+  "C2-gnu-bgc_real_BEC": "INHERITED",
+  "C2-gnu-bgc_real_MARBL": "INHERITED",
+  "C2-intel-Rivers_real": "INHERITED",
+  "C2-intel-Pipes_real": "INHERITED",
+  "C2-intel-Flux_frc": "INHERITED",
+  "C2-intel-Rivers_ana": null,
+  "C2-intel-Pipes_ana": null,
+  "C2-intel-Filament": null,
+  "C2-intel-bgc_real_BEC": "INHERITED",
+  "C2-intel-bgc_real_MARBL": "INHERITED",
+  "C3-gnu-Rivers_real": "INHERITED_UNMASKED",
+  "C3-gnu-Pipes_real": "INHERITED_UNMASKED",
+  "C3-gnu-Flux_frc": "INHERITED_UNMASKED",
+  "C3-gnu-Rivers_ana": null,
+  "C3-gnu-Pipes_ana": null,
+  "C3-gnu-Filament": null,
+  "C3-gnu-bgc_real_BEC": "INHERITED_UNMASKED",
+  "C3-gnu-bgc_real_MARBL": "INHERITED_UNMASKED",
+  "C3-intel-Rivers_real": "INHERITED",
+  "C3-intel-Pipes_real": "INHERITED",
+  "C3-intel-Flux_frc": "INHERITED",
+  "C3-intel-Rivers_ana": null,
+  "C3-intel-Pipes_ana": null,
+  "C3-intel-Filament": null,
+  "C3-intel-bgc_real_BEC": "INHERITED",
+  "C3-intel-bgc_real_MARBL": "INHERITED"
+ },
+ "r2_by_case": {
+  "Rivers_real": {
+   "AMD:pass": 2,
+   "Intel:fail_benchmark": 4
+  },
+  "Pipes_real": {
+   "AMD:pass": 4,
+   "Intel:fail_benchmark": 2
+  },
+  "Flux_frc": {
+   "AMD:pass": 5,
+   "Intel:fail_benchmark": 1
+  },
+  "bgc_real_BEC": {
+   "AMD:pass": 3,
+   "Intel:fail_benchmark": 3
+  },
+  "bgc_real_MARBL": {
+   "AMD:pass": 4,
+   "Intel:fail_benchmark": 2
+  }
+ },
+ "cpu_vendor_association": [
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "Filament",
+   "runs": {
+    "AMD": 2,
+    "Intel": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "Flux_frc",
+   "runs": {
+    "AMD": 5,
+    "Intel": 1
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "Pipes_ana",
+   "runs": {
+    "AMD": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1
+   },
+   "largest_difference_between_vendors": null
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "Pipes_real",
+   "runs": {
+    "AMD": 4,
+    "Intel": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "Rivers_ana",
+   "runs": {
+    "AMD": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1
+   },
+   "largest_difference_between_vendors": null
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "Rivers_real",
+   "runs": {
+    "AMD": 5,
+    "Intel": 1
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "bgc_real_BEC",
+   "runs": {
+    "AMD": 4,
+    "Intel": 3
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "gnu",
+   "source": "baseline source",
+   "case": "bgc_real_MARBL",
+   "runs": {
+    "AMD": 5,
+    "Intel": 1
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "Filament",
+   "runs": {
+    "AMD": 2,
+    "Intel": 4
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 0.0
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "Flux_frc",
+   "runs": {
+    "AMD": 6,
+    "Intel": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 4.7260193434635546e-14
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "Pipes_ana",
+   "runs": {
+    "AMD": 4
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1
+   },
+   "largest_difference_between_vendors": null
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "Pipes_real",
+   "runs": {
+    "AMD": 5,
+    "Intel": 3
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 1.0655540615753784e-14
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "Rivers_ana",
+   "runs": {
+    "AMD": 3,
+    "Intel": 1
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 1.947649010622455e-16
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "Rivers_real",
+   "runs": {
+    "AMD": 4,
+    "Intel": 4
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 6.934771669947351e-14
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "bgc_real_BEC",
+   "runs": {
+    "AMD": 5,
+    "Intel": 4
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 4.0067677214259685e-15
+  },
+  {
+   "compiler": "intel",
+   "source": "baseline source",
+   "case": "bgc_real_MARBL",
+   "runs": {
+    "AMD": 4,
+    "Intel": 4
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 4.0067677214259685e-15
+  },
+  {
+   "compiler": "intel",
+   "source": "pre-KPP",
+   "case": "Flux_frc",
+   "runs": {
+    "AMD": 6,
+    "Intel": 1
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 1.1727921210622414e-14
+  },
+  {
+   "compiler": "intel",
+   "source": "pre-KPP",
+   "case": "Pipes_real",
+   "runs": {
+    "AMD": 5,
+    "Intel": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 6.6843808936908836e-15
+  },
+  {
+   "compiler": "intel",
+   "source": "pre-KPP",
+   "case": "Rivers_real",
+   "runs": {
+    "AMD": 3,
+    "Intel": 4
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 9.678733193889077e-15
+  },
+  {
+   "compiler": "intel",
+   "source": "pre-KPP",
+   "case": "bgc_real_BEC",
+   "runs": {
+    "AMD": 4,
+    "Intel": 3
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 1.369521839430007e-15
+  },
+  {
+   "compiler": "intel",
+   "source": "pre-KPP",
+   "case": "bgc_real_MARBL",
+   "runs": {
+    "AMD": 5,
+    "Intel": 2
+   },
+   "distinct_tables_within_vendor": {
+    "AMD": 1,
+    "Intel": 1
+   },
+   "largest_difference_between_vendors": 1.369521839430007e-15
+  }
+ ]
+}

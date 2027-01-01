@@ -1,0 +1,142 @@
+[
+ {
+  "defect": "no_defect",
+  "description": "Unmodified evidence",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": null
+ },
+ {
+  "defect": "class_unresolved",
+  "description": "One Intel C2 table moved by 1e-4, far above the attribution bound",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "CLASS"
+ },
+ {
+  "defect": "jobset_missing_diagnostic",
+  "description": "A D3b job removed from the archive",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "JOBSET"
+ },
+ {
+  "defect": "jobset_missing_replicate",
+  "description": "One R2 replicate removed everywhere, including its records",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "JOBSET"
+ },
+ {
+  "defect": "inventory_one_job_both_records",
+  "description": "One input file absent from both records of one job",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "INVENTORY"
+ },
+ {
+  "defect": "inventory_one_job_byte_record",
+  "description": "One input file absent from one job's byte-hash record",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "INVENTORY"
+ },
+ {
+  "defect": "inventory_one_job_content_record",
+  "description": "One input file absent from one job's content record",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "INVENTORY"
+ },
+ {
+  "defect": "content_consistently_wrong",
+  "description": "The same wrong content hash in all 137 jobs",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "CONTENT"
+ },
+ {
+  "defect": "image_diagnostic",
+  "description": "A D2 job run in another image",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "IMAGE"
+ },
+ {
+  "defect": "image_replicate",
+  "description": "An R2 job run in another image",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "IMAGE"
+ },
+ {
+  "defect": "image_stock_replicate",
+  "description": "A stock GNU replicate run in another image",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "IMAGE"
+ },
+ {
+  "defect": "image_missing",
+  "description": "A control job with no digest in its log",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "IMAGE"
+ },
+ {
+  "defect": "source_diagnostic_tree",
+  "description": "A D1 job on another tree, consistently recorded",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "SOURCE"
+ },
+ {
+  "defect": "source_patch_absent",
+  "description": "A D2 job with no patch recorded",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "SOURCE"
+ },
+ {
+  "defect": "source_benchmark_changed",
+  "description": "An R2 job judged against a changed benchmark",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "SOURCE"
+ },
+ {
+  "defect": "source_stock_replicate",
+  "description": "A stock replicate that checked out another commit",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "SOURCE"
+ },
+ {
+  "defect": "binding_cpu",
+  "description": "Artifact and runner log name different CPUs",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "BINDING"
+ },
+ {
+  "defect": "comparator_false_pass",
+  "description": "A D3a mismatch relabeled as a pass, consistently",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "COMPARATOR"
+ },
+ {
+  "defect": "vendor_unrecognized",
+  "description": "A failing R2 job on an unrecognized CPU",
+  "candidate1": "accepted",
+  "detail": "PASS: 19 checks",
+  "candidate2_gate": "VENDOR"
+ },
+ {
+  "defect": "coverage_one_vendor",
+  "description": "Every Pipes_real replicate on an AMD CPU",
+  "candidate1": "stopped",
+  "detail": "HOLD: H1-H7 decisions follow from evidence",
+  "candidate2_gate": "COVERAGE"
+ }
+]

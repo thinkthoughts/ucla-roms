@@ -1,0 +1,1034 @@
+{
+"CELL-C0-gnu-Filament": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-Flux_frc": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-Pipes_ana": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-Pipes_real": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-Rivers_ana": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-Rivers_real": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-bgc_real_BEC": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-gnu-bgc_real_MARBL": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C0-intel-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C0-intel-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C0-intel-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C0-intel-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C0-intel-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C0-intel-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C0-intel-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C0-intel-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-gnu-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C1-gnu-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-gnu-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C1-gnu-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-gnu-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C1-gnu-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-gnu-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-gnu-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-intel-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C1-intel-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-intel-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C1-intel-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-intel-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C1-intel-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-intel-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C1-intel-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C2-gnu-Filament": {
+"any": [
+"fail_compile",
+2
+]
+},
+"CELL-C2-gnu-Flux_frc": {
+"any": [
+"fail_compile",
+2
+]
+},
+"CELL-C2-gnu-Pipes_ana": {
+"any": [
+"fail_compile",
+2
+]
+},
+"CELL-C2-gnu-Pipes_real": {
+"any": [
+"fail_compile",
+2
+]
+},
+"CELL-C2-gnu-Rivers_ana": {
+"any": [
+"fail_compile",
+2
+]
+},
+"CELL-C2-gnu-Rivers_real": {
+"any": [
+"fail_compile",
+2
+]
+},
+"CELL-C2-gnu-bgc_real_BEC": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C2-gnu-bgc_real_MARBL": {
+"any": [
+"fail_compile",
+1
+]
+},
+"CELL-C2-intel-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C2-intel-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C2-intel-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C2-intel-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C2-intel-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C2-intel-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C2-intel-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C2-intel-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-gnu-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C3-gnu-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-gnu-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C3-gnu-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-gnu-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C3-gnu-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-gnu-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-gnu-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-intel-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C3-intel-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-intel-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C3-intel-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-intel-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"CELL-C3-intel-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-intel-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"CELL-C3-intel-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D1-PREKPP-intel-Flux_frc": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"D1-PREKPP-intel-Pipes_real": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"D1-PREKPP-intel-Rivers_real": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"D1-PREKPP-intel-bgc_real_BEC": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"D1-PREKPP-intel-bgc_real_MARBL": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"D2-C1-gnu-Flux_frc": {
+"any": [
+"pass",
+0
+]
+},
+"D2-C1-gnu-Pipes_real": {
+"any": [
+"pass",
+0
+]
+},
+"D2-C1-gnu-Rivers_real": {
+"any": [
+"pass",
+0
+]
+},
+"D2-C1-gnu-bgc_real_BEC": {
+"any": [
+"pass",
+0
+]
+},
+"D2-C1-gnu-bgc_real_MARBL": {
+"any": [
+"pass",
+0
+]
+},
+"D3a-C1-gnu-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3a-C1-gnu-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"D3a-C1-gnu-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3a-C1-gnu-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"D3a-C1-gnu-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3a-C1-gnu-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3a-C1-gnu-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3b-C1-gnu-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3b-C1-gnu-Pipes_ana": {
+"any": [
+"pass",
+0
+]
+},
+"D3b-C1-gnu-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3b-C1-gnu-Rivers_ana": {
+"any": [
+"pass",
+0
+]
+},
+"D3b-C1-gnu-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3b-C1-gnu-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D3b-C1-gnu-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D5-C1-gnu-Flux_frc": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D5-C1-gnu-Pipes_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D5-C1-gnu-Rivers_real": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D5-C1-gnu-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"D5-C1-gnu-bgc_real_MARBL": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"N1-C0-intel-Filament": {
+"any": [
+"fail_compile",
+1
+]
+},
+"N1-C1-gnu-Filament": {
+"any": [
+"fail_compile",
+1
+]
+},
+"N1-C2-intel-Filament": {
+"any": [
+"fail_compile",
+2
+]
+},
+"N1-C3-gnu-Filament": {
+"any": [
+"fail_compile",
+2
+]
+},
+"N2-C0-intel-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"N2-C1-gnu-Filament": {
+"any": [
+"pass",
+0
+]
+},
+"N2-C2-intel-Filament": {
+"any": [
+"fail_run",
+3
+]
+},
+"N2-C3-gnu-Filament": {
+"any": [
+"fail_run",
+3
+]
+},
+"N3-C2-intel-bgc_real_BEC": {
+"any": [
+"fail_compile",
+1
+]
+},
+"N3-C3-gnu-bgc_real_BEC": {
+"any": [
+"fail_compile",
+1
+]
+},
+"N4-C2-intel-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"N4-C3-gnu-bgc_real_BEC": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"N4b-C3-gnu-bgc_real_BEC": {
+"any": [
+"pass",
+0
+]
+},
+"N5-C1-gnu-Filament": {
+"any": [
+"fail_benchmark",
+1
+]
+},
+"R2-PREKPP-intel-Flux_frc-r1": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Flux_frc-r2": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Flux_frc-r3": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Flux_frc-r4": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Flux_frc-r5": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Flux_frc-r6": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Pipes_real-r1": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Pipes_real-r2": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Pipes_real-r3": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Pipes_real-r4": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Pipes_real-r5": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Pipes_real-r6": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Rivers_real-r1": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Rivers_real-r2": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Rivers_real-r3": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Rivers_real-r4": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Rivers_real-r5": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-Rivers_real-r6": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_BEC-r1": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_BEC-r2": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_BEC-r3": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_BEC-r4": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_BEC-r5": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_BEC-r6": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_MARBL-r1": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_MARBL-r2": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_MARBL-r3": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_MARBL-r4": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_MARBL-r5": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+},
+"R2-PREKPP-intel-bgc_real_MARBL-r6": {
+"by_vendor": {
+"AMD": [
+"pass",
+0
+],
+"Intel": [
+"fail_benchmark",
+1
+]
+}
+}
+}

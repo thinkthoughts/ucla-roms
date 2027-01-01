@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Stand-in for Docker, for testing vps_rerun.py only. It runs the real run.sh and the real
+'source' phase on the host; the setup, input, content and test phases replay archived evidence.
+RLT_REPLAY: archived job folder. RLT_VENDOR: vendor_id to report. RLT_FAULT: defect to plant."""
+import json, os, shutil, subprocess, sys
+a = sys.argv[1:]; fault = os.environ.get("RLT_FAULT", "")
+if a[0] == "pull": sys.exit(0)
+if a[:2] == ["image", "inspect"]: print(json.dumps([a[-1] if fault != "image" else a[-1].split("@")[0] + "@sha256:" + "0" * 64])); sys.exit(0)
+assert a[:4] == ["run", "--rm", "--entrypoint", "bash"] and a[-1] == "/w/run.sh" and "@sha256:" in a[-2], a
+env, host, i = {}, None, 4
+while i < len(a) - 2:
+    if a[i] == "-v": host = a[i + 1].rsplit(":", 1)[0]
+    elif a[i] == "-e": k, v = a[i + 1].split("=", 1); env[k] = v.replace("/w/", host + "/") if v.startswith("/w/") else v
+    else: assert a[i:i + 2] == ["-w", "/w"]
+    i += 2
+os.rename(host + "/h/job.sh", host + "/h/job.real.sh"); b = host + "/fakebin"; os.mkdir(b); os.mkdir(host + "/home")
+open(b + "/micromamba", "w").write('#!/bin/bash\n[ "$1 $2 $3" = "run -n roms-ci" ] || exit 97\nshift 3\nRLT_WRAPPED=1 exec "$@"\n'); os.chmod(b + "/micromamba", 0o755)
+open(host + "/h/job.sh", "w").write('''set -e; p=$1; R=$RLT_REPLAY; echo "$p" >> "$OUT/../phases.txt"
+[ "$RLT_FAULT" = "phase_$p" ] && exit 9
+case $p in setup|content|test) [ "$COMPILER" = intel ] || [ -n "$RLT_WRAPPED" ] || exit 98 ;; esac
+case $p in
+ source) bash "$H/job.real.sh" source ;;
+ setup) cp "$R/toolchain.txt" "$R/setup.log" "$OUT/" ;;
+ input) cp "$R/input.txt" "$R/input.log" "$R/input-files.sha256" "$OUT/"; [ "$RLT_FAULT" != input_missing ] || sed -i '/sample_wnd.3.nc/d' "$OUT/input-files.sha256" ;;
+ content) cp "$R/input-content.json" "$OUT/" ;;
+ test) cp -r "$R/logs" "$R/acceptance.sha256" "$R/test.out" "$R/test.txt" "$OUT/"; [ ! -e "$R/shim.txt" ] || cp "$R/shim.txt" "$OUT/"
+   [ -z "$RLT_VENDOR" ] || echo "vendor_id : $RLT_VENDOR" > "$OUT/host.txt"
+   [ "$RLT_FAULT" != last_digit ] || sed -i 's/4.2246121356567610E-03/4.2246121356567710E-03/' "$OUT/logs/test_old.log"
+   [ "$RLT_FAULT" != patch_lost ] || : > "$OUT/patches.sha256" ;;
+esac
+''')
+env = dict(os.environ, **env); env["PATH"] = b + ":" + env["PATH"]; env["HOME"] = host + "/home"
+sys.exit(subprocess.run(["bash", host + "/run.sh"], env=env, cwd=host).returncode)
